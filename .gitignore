@@ -1,0 +1,17 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Credentials & local machine state
+config.json
+.ca_bundle*.pem
+.*_ui_prefs.json
+outputs_history.json
+.tmp_*
+
+# Generated exports & logs
+*.xlsx
+*.log
