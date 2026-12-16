@@ -49,6 +49,20 @@ portafolio/
         └── markowitz_i18n.py
 ```
 
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U["Usuário (UI em 8 idiomas)"] --> L["main.py - FinancePortfolioSuiteApp"]
+    L --> I18N["suite_i18n.py"]
+    L -->|"subprocess.Popen (cwd)"| M1["Financial_Library.py"]
+    L -->|"subprocess.Popen (cwd)"| M2["desktop_app.py + engine/"]
+    L -->|"subprocess.Popen (cwd)"| M3["markowitz_app.py + markowitz_engine.py"]
+    M1 --> CACHE[("financial_cache.json / precios_investing_5y.json")]
+    M2 -->|"library_connector"| CACHE
+    M3 -->|"Importar Biblioteca / yfinance / Excel"| EX["Gráficos Interativos e Excel (.xlsx)"]
+```
+
 ## Requisitos e execução
 
 ```powershell
